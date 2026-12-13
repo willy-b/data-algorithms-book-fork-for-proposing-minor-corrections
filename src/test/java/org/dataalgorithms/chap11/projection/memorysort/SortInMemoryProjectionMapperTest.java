@@ -23,7 +23,8 @@ public class SortInMemoryProjectionMapperTest {
         Text value = new Text("EY2I3D12PZ,1382705171,2013-07-29,28");
 
         mapper.map(irrelevantKey, value, mockContext);
-
-        Mockito.verify(mockContext).write(new Text("EY2I3D12PZ"), new PairOfLongInt(DateUtil.getDateAsMilliSeconds("2013-07-29"),28L));
+        
+        // avoid using DateUtil.getDateAsMilliSeconds as it is declared by author as throwing an Exception
+        Mockito.verify(mockContext).write(new Text("EY2I3D12PZ"), new PairOfLongInt(DateUtil.getDate("2013-07-29").getTime(),28));
     }
 }
