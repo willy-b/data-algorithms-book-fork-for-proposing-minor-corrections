@@ -74,6 +74,15 @@ public class CompositeKey implements WritableComparable<CompositeKey> {
 
 	}
 
+        @Override
+	public boolean equals(Object other) {
+	    if (other == null || !(other instanceof CompositeKey)) {
+		return false;
+	    }
+	    CompositeKey otherCK = (CompositeKey)other;
+	    return this.compareTo(otherCK) == 0;
+	}
+
 	public static class CompositeKeyComparator extends WritableComparator {
 		public CompositeKeyComparator() {
 			super(CompositeKey.class);
