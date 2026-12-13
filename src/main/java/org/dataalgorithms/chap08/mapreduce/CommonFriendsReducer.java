@@ -52,7 +52,7 @@ public class CommonFriendsReducer extends Reducer<Text, Text, Text, Text> {
             }
         }
 
-        // sen it to output
+        // send it to output
         context.write(key, new Text(commonFriends.toString()));
     }
 

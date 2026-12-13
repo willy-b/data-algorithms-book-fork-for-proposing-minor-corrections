@@ -67,7 +67,9 @@ public class CommonFriendsMapper
             String friend = tokens[i];
             String reducerKeyAsString = buildSortedKey(person, friend);
             REDUCER_KEY.set(reducerKeyAsString);
-            context.write(REDUCER_KEY, REDUCER_VALUE);
+            // To support Mockito unit testing, we cannot reuse the same instances of Text (otherwise we would `context.write(REDUCER_KEY, REDUCER_VALUE)` directly)
+            // (I am reporting a bug to Mockito on their handling of Mock verifies with container classes)
+            context.write(new Text(REDUCER_KEY.toString()), new Text(REDUCER_VALUE.toString()));
         }
     }
 
