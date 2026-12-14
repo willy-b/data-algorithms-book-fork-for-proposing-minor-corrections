@@ -46,7 +46,9 @@ public class SecondarySortProjectionReducer extends MapReduceBase
         //    CustomerID,Date1,Amount1,Date2,Amount2,...,DateN,AmountN
         // where Date1 <= Date2 <= ... <= DateN
         StringBuilder builder = new StringBuilder();
-        builder.append(key.toString());			
+        builder.append(key.getCustomerID()); // matches specification in the textbook on page p268, p269 at https://archive.org/details/dataalgorithms0000pars/page/268/mode/2up , available for legal borrowing with an account
+        // (A note re: customer identifiers in analytics: pseudonymization, anonymization are often required with real world data (consult your privacy/legal team; if not pseudonymized/anonymized, may be subject to short retention period requirements or surfacing to the user for deletion/correction requests)
+        // and purchase transaction histories are often subject to different privacy constraints than other types of logs (e.g. activity logs) (indeed, financial transactions are sometimes required to be retained in identifiable form for 7 years for some institutions))
         while (values.hasNext()) {
 			 builder.append(",");
              PairOfLongInt pair = values.next();
