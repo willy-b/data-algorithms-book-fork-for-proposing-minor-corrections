@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the book's programs with Ant (build.xml): Spark 4.3.0, Scala 2.13, Java 17+.
+# Build the book's programs with Apache Ant (build.xml): Spark 4.3.0, Scala 2.13, Java 17+.
 # Ant compiles against the jars of your Spark installation (SPARK_HOME, default
 # ~/spark-4.3.0) and downloads the Scala compiler and a few jars from Maven Central.
 #

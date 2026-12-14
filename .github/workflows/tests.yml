@@ -40,7 +40,7 @@ jobs:
         run: |
           pip install -r requirements.txt
           echo "SPARK_HOME=$(python -c 'import pyspark, os; print(os.path.dirname(pyspark.__file__))')" >> "$GITHUB_ENV"
-      - name: Build with Ant
+      - name: Build with Apache Ant
         run: scripts/build_with_ant.sh
       - name: Build with Gradle
         run: ./gradlew build
