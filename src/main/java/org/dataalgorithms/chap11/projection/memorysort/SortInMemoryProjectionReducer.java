@@ -42,9 +42,12 @@ public class SortInMemoryProjectionReducer
         
         // builder will generate: 
         //   CustomerID,Date1,Amount1,Date2,Amount2,...,DateN,AmountN
-        //      where Dat1 <= Date2 <= ... <= DateN
+        //      where Date1 <= Date2 <= ... <= DateN
         StringBuilder builder = new StringBuilder();
-        builder.append(key.toString());			
+        // key is a Text here, ok to use a plain toString() (unlike in SecondarySortProjectionReducer which uses a CompositeKey)
+        builder.append(key.toString());
+        // (A note re: CustomerIDs in analytics: pseudonymization, anonymization are often required with real world data (consult your privacy/legal team; if not pseudonymized/anonymized, may be subject to short retention period requirements or surfacing to the user for deletion/correction requests)
+        // and purchase transaction histories are often subject to different privacy constraints than other types of logs (e.g. activity logs) (indeed, financial transactions are sometimes required to be retained in identifiable form for 7 years for some institutions))
 		for (PairOfLongInt pair : list) {
         	builder.append(",");
 			long timestamp = pair.getLeftElement(); // date as milliseconds
@@ -54,7 +57,6 @@ public class SortInMemoryProjectionReducer
 			builder.append(pair.getRightElement()); // amount
 		} 
 		
-        // context.write(key, new Text(builder.toString()));
         context.write(null, new Text(builder.toString()));
 	} // reduce
 
