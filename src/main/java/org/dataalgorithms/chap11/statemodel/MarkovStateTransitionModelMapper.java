@@ -29,7 +29,8 @@ public class MarkovStateTransitionModelMapper
 		if (items.length > 2) {
 			for (int i = 1; i < (items.length -1); i++) {
 				reducerKey.set(items[i], items[i+1]);
-				context.write(reducerKey, ONE);
+				// create new instance so Mockito can test
+				context.write(new PairOfStrings(items[i], items[i+1]), ONE);
 			}
 		}
 	}              

@@ -199,6 +199,7 @@ public class SparkMarkov implements Serializable {
       //         JavaPairRDD<K2,V2>, where 
       //           K2: customerID
       //           V2: Iterable<Tuple2<purchaseDate, Amount>>
+      // TODO - define a secondary sort order in case of multiple transactions occuring on the same date to ensure consistent processing (currently causes discrepancy between SparkMarkov and SecondarySortProjectionDriver here at step 4 for some sample data)
       JavaPairRDD<String, Iterable<Tuple2<Long,Integer>>> customerRDD = kv.groupByKey();
       customerRDD.saveAsTextFile("output/4");
 
