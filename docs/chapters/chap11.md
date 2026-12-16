@@ -4,7 +4,7 @@
 
 Programs of chapter 11 of the book *Data Algorithms* (O'Reilly, 2015), running on Spark 4.3.0.
 
-**Sample input:** [`data/chap11/customer_states.txt`](../../data/chap11/customer_states.txt) · [`data/chap11/transactions.txt`](../../data/chap11/transactions.txt)
+**Sample input:** [`data/chap11/customer_states.txt`](../../data/chap11/customer_states.txt) · [`data/chap11/customer_transactions.txt`](../../data/chap11/customer_transactions.txt) · [`data/chap11/transactions.txt`](../../data/chap11/transactions.txt)
 
 Run the commands from the repository folder after building the jar ([Running the programs](../../misc/running_the_programs.md)).
 
@@ -56,6 +56,14 @@ Source: [`SecondarySortProjectionDriver.java`](../../src/main/java/org/dataalgor
 
 ```bash
 scripts/run_mapreduce.sh org.dataalgorithms.chap11.projection.secondarysort.SecondarySortProjectionDriver data/chap11/transactions.txt /tmp/data-algorithms/chap11.projection.secondarysort.SecondarySortProjectionDriver/output
+```
+
+### `chap11.statemodel.CustomerTransactionsToMarkovStateDriver`
+
+Source: [`CustomerTransactionsToMarkovStateDriver.java`](../../src/main/java/org/dataalgorithms/chap11/statemodel/CustomerTransactionsToMarkovStateDriver.java)
+
+```bash
+scripts/run_mapreduce.sh org.dataalgorithms.chap11.statemodel.CustomerTransactionsToMarkovStateDriver data/chap11/customer_transactions.txt /tmp/data-algorithms/chap11.statemodel.CustomerTransactionsToMarkovStateDriver/output
 ```
 
 ### `chap11.statemodel.MarkovStateTransitionModelDriver`

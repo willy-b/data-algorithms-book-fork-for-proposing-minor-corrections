@@ -10,7 +10,6 @@ import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
 import org.apache.hadoop.mapreduce.lib.input.TextInputFormat;
 import org.apache.hadoop.mapreduce.lib.output.TextOutputFormat;
 import org.apache.hadoop.util.GenericOptionsParser;
-import edu.umd.cloud9.io.pair.PairOfLongInt;
 import org.apache.log4j.Logger;
 
 import org.dataalgorithms.util.HadoopUtil;
@@ -26,10 +25,10 @@ import org.dataalgorithms.util.HadoopUtil;
 public class SortInMemoryProjectionDriver {
 	private static final Logger theLogger = 
 	   Logger.getLogger(SortInMemoryProjectionDriver.class); 
-	   
+
     public static void main(String[] args) throws Exception {
-		long startTime = System.currentTimeMillis();	
-    
+       long startTime = System.currentTimeMillis();
+
        Configuration conf = new Configuration();
        String[] otherArgs = new GenericOptionsParser(conf, args).getRemainingArgs();
        if (otherArgs.length != 2) {
@@ -40,32 +39,30 @@ public class SortInMemoryProjectionDriver {
 
        // add jars to distributed cache
        HadoopUtil.addJarsToDistributedCache(job, "/lib/");
-       
+
        // set mapper/reducer
        job.setMapperClass(SortInMemoryProjectionMapper.class);
        job.setReducerClass(SortInMemoryProjectionReducer.class);
-       
+
        // define mapper's output key-value
        job.setMapOutputKeyClass(Text.class);
-       // PairOfLongInt = pair(long, int) = pair(date, amount)
-       job.setMapOutputValueClass(PairOfLongInt.class);
-              
+       job.setMapOutputValueClass(Text.class);
+
        // define reducer's output key-value
        job.setOutputKeyClass(Text.class);
        job.setOutputValueClass(Text.class);
-              
+
        // define I/O
        FileInputFormat.addInputPath(job, new Path(otherArgs[0]));
        FileOutputFormat.setOutputPath(job, new Path(otherArgs[1]));
-       
+
        job.setInputFormatClass(TextInputFormat.class); 
        job.setOutputFormatClass(TextOutputFormat.class);
- 
-	   boolean jobStatus = job.waitForCompletion(true);      
-	   long elapsedTime = System.currentTimeMillis() - startTime;
+
+       boolean jobStatus = job.waitForCompletion(true);      
+       long elapsedTime = System.currentTimeMillis() - startTime;
        theLogger.info("jobStatus: "+ jobStatus);      
        theLogger.info("elapsedTime (in milliseconds): "+ elapsedTime);      
        System.exit(jobStatus? 0 : 1);
     }
-
 }

@@ -14,11 +14,11 @@ public class NaturalKeyGroupingComparatorTest {
     public void testCompare() {
         NaturalKeyGroupingComparator nkgc = new NaturalKeyGroupingComparator();
         
-        CompositeKey ck1 = new CompositeKey("EY2I3D12PZ", DateUtil.getDate("2013-07-28").getTime());
-        CompositeKey ck2 = new CompositeKey("EY2I3D12PZ", DateUtil.getDate("2013-07-29").getTime());
+        CompositeKey ck1 = new CompositeKey("EY2I3D12PZ", DateUtil.getDate("2013-07-28").getTime(), "T12345");
+        CompositeKey ck2 = new CompositeKey("EY2I3D12PZ", DateUtil.getDate("2013-07-29").getTime(), "T12549");
 
-        CompositeKey ck3 = new CompositeKey("01YW3O1T38", DateUtil.getDate("2013-07-28").getTime());
-        CompositeKey ck4 = new CompositeKey("01YW3O1T38", DateUtil.getDate("2013-07-29").getTime());
+        CompositeKey ck3 = new CompositeKey("01YW3O1T38", DateUtil.getDate("2013-07-28").getTime(), "T12300");
+        CompositeKey ck4 = new CompositeKey("01YW3O1T38", DateUtil.getDate("2013-07-29").getTime(), "T12560");
 
         assertEquals(0, nkgc.compare(ck1, ck2));
         assertEquals(0, nkgc.compare(ck3, ck4));

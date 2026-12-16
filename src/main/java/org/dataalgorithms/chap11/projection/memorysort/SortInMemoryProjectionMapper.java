@@ -7,7 +7,6 @@ import org.apache.hadoop.io.LongWritable;
 import org.apache.hadoop.mapreduce.Mapper;
 import org.apache.hadoop.mapreduce.Mapper.Context;
 import org.apache.commons.lang.StringUtils;
-import edu.umd.cloud9.io.pair.PairOfLongInt;
 
 import org.dataalgorithms.util.DateUtil;
 
@@ -21,12 +20,12 @@ import org.dataalgorithms.util.DateUtil;
  *
  */
 public class SortInMemoryProjectionMapper    
-    extends Mapper<LongWritable, Text, Text, PairOfLongInt> {
- 
+    extends Mapper<LongWritable, Text, Text, Text> {
+
    // reuse Hadoop's Writable objects
    private final Text reducerKey = new Text();
-   // PairOfLongInt = pair(long, int) = pair(date, amount)
-   private final PairOfLongInt reducerValue = new PairOfLongInt();
+   // Text value = <date>,<amount>,<transactionId>
+   private final Text reducerValue = new Text();
  
    public void map(LongWritable key, Text value, Context context)
        throws IOException, InterruptedException {
@@ -49,7 +48,8 @@ public class SortInMemoryProjectionMapper
            return;
        }
        int amount = Integer.parseInt(tokens[3]);
-       reducerValue.set(date, amount);
+       // date,amount,transactionId (include tx id for secondary sorting to have a consistent order for same day transactions for the same customer)
+       reducerValue.set(date + "," + amount + "," + tokens[1]);
        reducerKey.set(tokens[0]);
        context.write(reducerKey, reducerValue);
    }

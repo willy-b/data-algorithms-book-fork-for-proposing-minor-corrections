@@ -30,7 +30,7 @@ public class SecondarySortProjectionMapperTest {
         
         Mockito.verify(mockOutputCollector).collect(
                                                     // todo - replace use here and in code under test of a timezone sensitive representation of a date
-                                                    new CompositeKey("EY2I3D12PZ",DateUtil.getDate("2013-07-29").getTime()),
+                                                    new CompositeKey("EY2I3D12PZ",DateUtil.getDate("2013-07-29").getTime(), "1382705171"),
                                                     new PairOfLongInt(DateUtil.getDate("2013-07-29").getTime(), 28));
     }
 }

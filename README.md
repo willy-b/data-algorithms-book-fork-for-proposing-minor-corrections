@@ -140,7 +140,7 @@ On a cluster, use `spark-submit --master yarn` or `hadoop jar` with the same jar
 | 8 | Common Friends | [Java (4) · Scala (1)](docs/chapters/chap08.md) |
 | 9 | Recommendation Engines Using MapReduce | [Java (1) · Scala (1)](docs/chapters/chap09.md) |
 | 10 | Content-Based Recommendation: Movies | [Java (2) · Scala (1)](docs/chapters/chap10.md) |
-| 11 | Smarter Email Marketing with the Markov Model | [Java (7) · Scala (1)](docs/chapters/chap11.md) |
+| 11 | Smarter Email Marketing with the Markov Model | [Java (8) · Scala (1)](docs/chapters/chap11.md) |
 | 12 | K-Means Clustering | [Scala (1)](docs/chapters/chap12.md) |
 | 13 | k-Nearest Neighbors | [Java (3) · Scala (1)](docs/chapters/chap13.md) |
 | 14 | Naive Bayes | [Java (4) · Scala (2)](docs/chapters/chap14.md) |
