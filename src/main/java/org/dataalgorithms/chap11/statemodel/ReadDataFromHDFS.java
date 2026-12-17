@@ -89,8 +89,8 @@ public class ReadDataFromHDFS {
 			}		
 		}
 		catch (IOException e) {
-			THE_LOGGER.error("readFileIntoCoxRegressionItem() failed!", e);
-			throw new RuntimeException("readFileIntoCoxRegressionItem() failed!");
+			THE_LOGGER.error("readFile failed!", e);
+			throw new RuntimeException("readFile failed!");
 		}
 		finally {
 			InputOutputUtil.close(reader);

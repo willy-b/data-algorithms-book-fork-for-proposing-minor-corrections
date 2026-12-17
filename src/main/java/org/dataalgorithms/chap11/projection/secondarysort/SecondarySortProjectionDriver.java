@@ -75,6 +75,8 @@ public class SecondarySortProjectionDriver {
        jobconf.setPartitionerClass(NaturalKeyPartitioner.class);
        jobconf.setOutputKeyComparatorClass(CompositeKeyComparator.class);
        jobconf.setOutputValueGroupingComparator(NaturalKeyGroupingComparator.class);
+       // TODO additional secondary sorting for consistent processing of transactions occurring on the same day (in some specified order) is needed
+       // otherwise the downstream state transitions can vary based on the order of transactions within a given date (and e.g. between the Spark solution and this one which is currenty the case for at least one customer datapoint in the example data with multiple transactions on a single day).
        
        JobClient.runJob(jobconf).waitForCompletion();
        
