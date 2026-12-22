@@ -13,7 +13,7 @@ import edu.umd.cloud9.io.pair.PairOfLongs;
 
 
 /**
- * Produces  triads.
+ * Produces triangles.
  *
  * @author Mahmoud Parsian
  *
@@ -63,7 +63,8 @@ public class TriadsReducer
 				                          "," +
 				                          node;
 				triangle.set(triangleAsString);
-				context.write(triangle, EMPTY);
+				// new instance of Text required by Mockito
+				context.write(new Text(triangle.toString()), EMPTY);
 			}
 		}
 		else {
