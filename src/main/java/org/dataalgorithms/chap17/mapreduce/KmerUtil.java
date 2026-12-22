@@ -9,6 +9,15 @@ package org.dataalgorithms.chap17.mapreduce;
 public class KmerUtil {
 
     public static String getKmer(String str, int start, int k) {
+        if (k <= 0) {
+            throw new IllegalArgumentException("k must be greater than 0!");
+        }
+        if (start < 0) {
+            throw new IllegalArgumentException("start parameter must be >= 0!");
+        }
+        if (str == null) {
+            throw new IllegalArgumentException("cannot get Kmers from a null string!");
+        }
         if (start + k > str.length()) {
             return null;
         }

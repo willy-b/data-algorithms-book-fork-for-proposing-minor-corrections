@@ -23,7 +23,7 @@ public class KmerCountMapper
    
    private final static IntWritable ONE = new IntWritable(1);
 
-   private int k; // k in k-mer 
+   protected int k; // k in k-mer 
 
    private final Text kmerKey = new Text();
 
@@ -41,7 +41,8 @@ public class KmerCountMapper
       for (int i=0; i < sequence.length() -k+1; i++) {
          String kmer = KmerUtil.getKmer(sequence, i, k);
          kmerKey.set(kmer);
-         context.write(kmerKey, ONE);
+         // for now have to use new instances so Mockito can test the outputs
+         context.write(new Text(kmerKey.toString()), new IntWritable(ONE.get()));
       }
    }
    
