@@ -54,6 +54,8 @@ public class KmerCountMapper
           // w/out this step e.g. https://github.com/mahmoudparsian/data-algorithms-book/blob/37d07576ba56c0f94cf69842ae3cb82108178d73/data/SP1.fq
           // as recommended to be used with KmerCountDriver at https://github.com/mahmoudparsian/data-algorithms-book/blob/37d07576ba56c0f94cf69842ae3cb82108178d73/docs/chapters/chap17.md?plain=1#L54
           // will cause the output of kmers including non-biological metadata.
+
+	  // (For a more complete approach, see Chap24's FastqRecordReader where a more robust FASTQ reader is introduced using Job.setInputFormatClass, https://github.com/mahmoudparsian/data-algorithms-book/blob/37d07576ba56c0f94cf69842ae3cb82108178d73/src/main/java/org/dataalgorithms/chap24/mapreduce/FastqRecordReader.java#L87 , though it still assumes each sequence/quality entry is a single line. Chap24 also loosens the expectation of ATCG being upper-cased / capital letters.)
           return;
       }
       for (int i=0; i < sequence.length() -k+1; i++) {
