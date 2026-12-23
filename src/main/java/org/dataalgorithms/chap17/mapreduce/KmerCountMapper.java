@@ -38,6 +38,24 @@ public class KmerCountMapper
    public void map(LongWritable key, Text value, Context context)
       throws IOException, InterruptedException {
       String sequence = value.toString();
+      if (sequence.startsWith("@") ||
+          sequence.startsWith("+") ||
+          sequence.startsWith(";") ||
+          sequence.startsWith("!") ||
+          sequence.startsWith("-") ||
+          // (above, rules from the book https://archive.org/details/dataalgorithms0000pars/page/400/mode/2up ,
+          //  are not consistent with FASTQ definition generally, as quality line doesn't have to begin with ";"/"!", etc
+          //  see e.g. https://pmc.ncbi.nlm.nih.gov/articles/PMC2847217/pdf/gkp1137.pdf or https://en.wikipedia.org/w/index.php?title=FASTQ_format&oldid=1379550499 
+          // so add additional filter for substantial non ATCG content )
+          sequence.replaceAll("[^ATCG]", "").length() < sequence.length()*0.50
+          ) {
+          // For preprocessing step described at e.g. https://archive.org/details/dataalgorithms0000pars/page/400/mode/2up of the book
+          // (which is not following the full ruleset for parsing FASTQ, see e.g. https://pmc.ncbi.nlm.nih.gov/articles/PMC2847217/pdf/gkp1137.pdf )
+          // w/out this step e.g. https://github.com/mahmoudparsian/data-algorithms-book/blob/37d07576ba56c0f94cf69842ae3cb82108178d73/data/SP1.fq
+          // as recommended to be used with KmerCountDriver at https://github.com/mahmoudparsian/data-algorithms-book/blob/37d07576ba56c0f94cf69842ae3cb82108178d73/docs/chapters/chap17.md?plain=1#L54
+          // will cause the output of kmers including non-biological metadata.
+          return;
+      }
       for (int i=0; i < sequence.length() -k+1; i++) {
          String kmer = KmerUtil.getKmer(sequence, i, k);
          kmerKey.set(kmer);
