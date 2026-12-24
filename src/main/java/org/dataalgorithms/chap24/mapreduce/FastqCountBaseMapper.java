@@ -33,7 +33,8 @@ public class FastqCountBaseMapper
 		for (Map.Entry<Character, Long> entry : dnaBaseCounter.entrySet()) {       
            base.set(entry.getKey().toString());
            counter.set(entry.getValue());
-           context.write(base, counter);      
+	   // Mockito testing requires new Text and new LongWritable containers each time, cannot reuse text/counter containers
+           context.write(new Text(base.toString()), new LongWritable(counter.get()));      
         }
     }
     

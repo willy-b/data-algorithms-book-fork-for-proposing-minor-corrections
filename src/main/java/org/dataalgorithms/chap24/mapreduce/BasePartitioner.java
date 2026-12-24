@@ -13,6 +13,9 @@ import org.apache.hadoop.mapreduce.Partitioner;
 public class BasePartitioner<K, V> extends Partitioner<K, V> {
 
   public int getPartition(K key, V value, int numReduceTasks) {
+	 if (numReduceTasks != 5) {
+	 	 throw new IllegalArgumentException("This partitioner is intended specifically for use with 5 reduce tasks.");
+	 }
 	 String base = key.toString();
 	 if (base.compareToIgnoreCase("A") == 0){
 		return 0;
