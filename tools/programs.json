@@ -367,6 +367,21 @@
         "org.dataalgorithms.chap11.statemodel.MarkovStateTransitionModelDriver"
       ]
     },
+    "org.dataalgorithms.chap12.mapreduce.ChooseRandomInitialCentroidsJob": {
+	"args": [
+	    "2",
+	    "data/chap12/points.txt",
+	    "{out}/output"
+	]
+    },
+    "org.dataalgorithms.chap12.mapreduce.KMeansDriver": {
+      "args": [
+        "2",
+        "0.25",
+        "data/chap12/points.txt",
+        "{out}/output"
+      ]
+    },
     "org.dataalgorithms.chap12.scala.ScalaKMeans": {
       "args": [
         "data/chap12/points.txt",

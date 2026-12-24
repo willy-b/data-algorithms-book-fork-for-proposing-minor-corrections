@@ -17,3 +17,21 @@ Source: [`ScalaKMeans.scala`](../../src/main/scala/org/dataalgorithms/chap12/sca
 ```bash
 scripts/run_spark.sh org.dataalgorithms.chap12.scala.ScalaKMeans data/chap12/points.txt 2 10
 ```
+
+## MapReduce (Hadoop)
+
+### `chap12.mapreduce.ChooseRandomInitialCentroidsJob`
+
+Source: [`ChooseRandomInitialCentroidsJob.java`](../../src/main/java/org/dataalgorithms/chap12/mapreduce/ChooseRandomInitialCentroidsJob.java)
+
+```bash
+scripts/run_mapreduce.sh org.dataalgorithms.chap12.mapreduce.ChooseRandomInitialCentroidsJob 2 data/chap12/points.txt /tmp/data-algorithms/chap12.mapreduce.ChooseRandomInitialCentroidsJob/output
+```
+
+### `chap12.mapreduce.KMeansDriver`
+
+Source: [`KMeansDriver.java`](../../src/main/java/org/dataalgorithms/chap12/mapreduce/KMeansDriver.java)
+
+```bash
+scripts/run_mapreduce.sh org.dataalgorithms.chap12.mapreduce.KMeansDriver 2 0.25 data/chap12/points.txt /tmp/data-algorithms/chap12.mapreduce.KMeansDriver/output
+```
