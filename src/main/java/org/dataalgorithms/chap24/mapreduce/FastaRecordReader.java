@@ -93,7 +93,8 @@ public class FastaRecordReader extends RecordReader<LongWritable, Text> {
                     text.append("\n");
                     recordLength += part.length();
                     value.set(text.toString());
-                    fileIn.seek(pos + line.toString().length());
+                    pos += line.toString().length();
+                    fileIn.seek(pos);
                     in = new LineReader(fileIn, job);
                     return true;
                 }
