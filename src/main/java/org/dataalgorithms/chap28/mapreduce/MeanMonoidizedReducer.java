@@ -8,7 +8,7 @@ import org.apache.hadoop.mapreduce.Reducer.Context;
 import edu.umd.cloud9.io.pair.PairOfLongInt;
  
 /**
- * This is a mapper class for a monodic MapReduce algorithm.
+ * This is a mapper class for a monoidic MapReduce algorithm.
  *
  * PairOfLongInt = Tuple2<Long, Integer>
  * PairOfLongInt.getLeftElement() returns Long
