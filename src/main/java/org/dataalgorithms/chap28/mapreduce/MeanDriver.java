@@ -22,7 +22,7 @@ import edu.umd.cloud9.io.pair.PairOfLongInt;
 import org.dataalgorithms.util.HadoopUtil;
 
 /**
- * This is a driver class, to submit a Hadoop job for a monodic MapReduce algorithm.
+ * This is a driver class, to submit a Hadoop job for a monoidic MapReduce algorithm.
  *
  * @author Mahmoud Parsian
  *
