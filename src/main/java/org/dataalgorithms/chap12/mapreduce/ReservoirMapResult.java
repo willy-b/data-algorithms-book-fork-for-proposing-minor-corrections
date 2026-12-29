@@ -66,4 +66,12 @@ public class ReservoirMapResult implements Writable, Comparable<ReservoirMapResu
         }
         return 0;
     }
+
+    @Override
+    public boolean equals(Object o) {
+	if (o == null || !(o instanceof ReservoirMapResult)) {
+	    return false;
+	}
+	return this.compareTo((ReservoirMapResult)o) == 0;
+    }
 }

@@ -22,9 +22,9 @@ public class ReservoirSamplerMapper extends Mapper<LongWritable, Text, NullWrita
 
     private static final Logger THE_LOGGER = Logger.getLogger(ReservoirSamplerMapper.class);
 
-    private int k = 3; // default
-    private String[] sample;
-    private Random random;
+    protected int k = 3; // default
+    protected String[] sample;
+    protected Random random;
     private int count = 0;
 
     @Override
@@ -47,6 +47,7 @@ public class ReservoirSamplerMapper extends Mapper<LongWritable, Text, NullWrita
             return;
         }
 
+        // k/N probability we keep the sample, why we keep passing the increasing count to nextInt (denominator)
         int idx = this.random.nextInt((this.count++) + 1);
         if (idx < this.k) {
             //THE_LOGGER.info("Inserting " + value.toString() + " at position " + idx + " (randomly drew an index < k)");
