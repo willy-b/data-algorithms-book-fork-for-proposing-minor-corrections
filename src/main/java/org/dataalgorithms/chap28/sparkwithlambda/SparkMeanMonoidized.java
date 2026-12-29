@@ -51,7 +51,7 @@ public class SparkMeanMonoidized  {
    public static void main(String[] args) throws Exception {
       // STEP-1: handle input parameters
       if (args.length != 1) {
-         System.err.println("Usage: SparkMeanMonodized <input-path>");
+         System.err.println("Usage: SparkMeanMonoidized <input-path>");
          System.exit(1);
       }
       final String inputPath = args[0];
@@ -64,7 +64,7 @@ public class SparkMeanMonoidized  {
       records.saveAsTextFile("output/2");
 
       // STEP-3: create a monoid
-      // map input(T) into (K,V) pair, which is monodic
+      // map input(T) into (K,V) pair, which is monoidic
       JavaPairRDD<String,Tuple2<Long,Integer>> monoid = 
          records.mapToPair((String s) -> {
              String[] tokens = s.split("\t"); //  <key><TAB><value>

@@ -15,7 +15,7 @@ import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
 import org.dataalgorithms.util.HadoopUtil;
 
 /**
- *  A driver class to testing combining/merging small files into big ines.
+ *  A driver class for testing combining/merging small files into big ones.
  *
  * @author Mahmoud Parsian
  *
