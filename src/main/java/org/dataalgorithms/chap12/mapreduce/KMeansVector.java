@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-// WARNING: File in progress, do not use
 public class KMeansVector extends ArrayList<Double> implements WritableComparable<KMeansVector> {
     public KMeansVector() {
         super();
@@ -21,6 +20,9 @@ public class KMeansVector extends ArrayList<Double> implements WritableComparabl
     }
 
     public static KMeansVector zeroVector(int d) {
+        if (d < 0) {
+            throw new IllegalArgumentException("d must be non-negative");
+        }
         return new KMeansVector(IntStream.range(0, d).mapToObj(it -> Double.valueOf(0.0)).collect(Collectors.toList()));
     }
 
