@@ -9,7 +9,6 @@ import org.apache.hadoop.io.LongWritable;
 import org.apache.hadoop.io.Text;
 import org.apache.hadoop.fs.Path;
 
-import java.lang.Math;
 import java.util.Random;
 import java.util.List;
 import java.util.ArrayList;
@@ -20,9 +19,9 @@ import org.apache.log4j.Logger;
 public class ReservoirSamplerReducer extends Reducer<NullWritable, ReservoirMapResult, NullWritable, Text> {
     private static final Logger THE_LOGGER = Logger.getLogger(ReservoirSamplerReducer.class);
 
-    private int k = 3; // default
-    private int totalCount = 0;
-    private Random random;
+    protected int k = 3; // default
+    protected int totalCount = 0;
+    protected Random random;
 
     List<ReservoirMapResult> partitionSamples = new ArrayList<>();
     List<List<Text>> partitionSamplesNoReplacement = new ArrayList<>();
@@ -52,17 +51,17 @@ public class ReservoirSamplerReducer extends Reducer<NullWritable, ReservoirMapR
         for (ReservoirMapResult result : values) {
             totalCount += result.getSourceDataSize();
             partitionSamples.add(result);
-            partitionSamplesNoReplacement.add(result.sample);
+            partitionSamplesNoReplacement.add(new ArrayList<Text>(result.sample));
         }
         //THE_LOGGER.info("Reducer totalCount: " + totalCount);
 
        List<Text> sampleList = new ArrayList<>();
        for (int i = 0; i < this.k; i++) {
            int countSoFar = 0;
-           int targetCount = (int)Math.round(Math.random() * totalCount);
+           double random = this.random.nextDouble();
            int partitionIndex = 0;
            for (; partitionIndex < this.partitionSamples.size(); partitionIndex++) {
-               if (countSoFar + this.partitionSamples.get(partitionIndex).getSourceDataSize() >= targetCount) {
+               if ((countSoFar + this.partitionSamples.get(partitionIndex).getSourceDataSize())/((double)totalCount) >= random) {
                    //THE_LOGGER.info("Reducer sampling from partition " + partitionIndex);
                    break;
                }
