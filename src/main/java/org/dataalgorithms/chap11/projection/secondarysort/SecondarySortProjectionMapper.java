@@ -55,9 +55,14 @@ public class SecondarySortProjectionMapper extends MapReduceBase
        		// date is in error, ignore the record
        		return;
        }
+       // in the case of multiple transactions from the same customer on the same date, 
+       // timestamps will be equal (as they are based only on date), so there will be an undefined transaction processing order
+       // leading to inconsistent markov state coding (a big and a small transaction by the same customer on the same day has a different state code depending on order processed)
+       // so use transaction id also in the secondary sort so we compute consistent results for customers with multiple transactions on the same date.
+       String transactionId = tokens[1];
        int amount = Integer.parseInt(tokens[3]);
        reducerValue.set(date, amount);
-       reducerKey.set(tokens[0], date); 
+       reducerKey.set(tokens[0], date, transactionId); 
        // emit key-value pair
        output.collect(reducerKey, reducerValue);
    }
