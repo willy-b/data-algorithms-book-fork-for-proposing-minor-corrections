@@ -1,10 +1,8 @@
 package org.dataalgorithms.chap12.mapreduce;
 
-import org.apache.commons.lang.StringUtils;
 import org.apache.hadoop.io.NullWritable;
 import org.apache.hadoop.io.LongWritable;
 import org.apache.hadoop.io.Text;
-import org.apache.hadoop.fs.Path;
 
 import java.util.Random;
 import java.util.List;

@@ -62,7 +62,7 @@ public class KMeansUtil {
     static class EuclideanDistance {
         public static double calculateDistance(KMeansVector u, KMeansVector v) {
             if (u == null || v == null || u.size() != v.size()) {
-                throw new RuntimeException("can only calculate distance between non-null vectors of the same size");
+                throw new IllegalArgumentException("can only calculate distance between non-null vectors of the same size");
             }
             return Math.sqrt(IntStream.range(0, u.size()).mapToObj(idx -> (u.get(idx)-v.get(idx))*(u.get(idx)-v.get(idx))).mapToDouble(it -> it.doubleValue()).sum());
         }
