@@ -37,9 +37,7 @@ public class ReservoirSamplerReducerTest {
          Mockito.when(reducer.getRandom().nextDouble()).thenReturn(0.599).thenReturn(0.6001).thenReturn(0.1);
          Mockito.when(reducer.getRandom().nextInt(3)).thenReturn(1).thenReturn(1);
          Mockito.when(reducer.getRandom().nextInt(2)).thenReturn(0);
-         // todo , one where affected by sample without replacement
          TestableReservoirSamplerReducer.Context mockContext = Mockito.mock();
-
          List<ReservoirMapResult> values = List.of(
                                                         new ReservoirMapResult(6, List.of(new Text("4.5 5.0"), new Text("1.5 2.0"), new Text("3.5 5.0"))), 
                                                         new ReservoirMapResult(4, List.of(new Text("1.0 1.0"), new Text("3.0 4.0"), new Text("5.0 7.0")))
