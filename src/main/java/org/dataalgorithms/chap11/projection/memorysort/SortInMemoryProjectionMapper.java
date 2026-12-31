@@ -21,7 +21,7 @@ import org.dataalgorithms.util.DateUtil;
  */
 public class SortInMemoryProjectionMapper    
     extends Mapper<LongWritable, Text, Text, Text> {
- 
+
    // reuse Hadoop's Writable objects
    private final Text reducerKey = new Text();
    // Text value = <date>,<amount>,<transactionId>

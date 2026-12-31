@@ -189,7 +189,7 @@ public class SparkMarkov implements Serializable {
                 // ignore for now -- must be handled 
              }
              int amount = Integer.parseInt(tokens[3]);
-	     // use transaction id to define a sort order in case of multiple transactions occuring on the same date to ensure consistent processing (currently causes discrepancy between SparkMarkov and SecondarySortProjectionDriver here at step 4 for some sample data)
+	     // use transaction id to define a sort order in case of multiple transactions occurring on the same date to ensure consistent processing (currently causes discrepancy between SparkMarkov and SecondarySortProjectionDriver here at step 4 for some sample data)
 	     String transactionId = tokens[1];
              Tuple3<Long,String,Integer> V = new Tuple3<Long,String,Integer>(date,transactionId,amount);
              return new Tuple2<String,Tuple3<Long,String,Integer>>(tokens[0], V);
@@ -299,7 +299,7 @@ public class SparkMarkov implements Serializable {
             return t._1._1 + "," + t._1._2 + "\t" + t._2;
           }
        });
-       markovModelFormatted.saveAsTextFile("output/6.3");
+       markovModelFormatted.saveAsTextFile("output/7");
        
        // done
        ctx.close();

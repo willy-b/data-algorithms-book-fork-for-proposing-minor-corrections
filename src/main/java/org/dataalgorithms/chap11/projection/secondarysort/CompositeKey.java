@@ -27,10 +27,10 @@ public class CompositeKey implements WritableComparable<CompositeKey> {
     // composite key is a tuple (customerID, timestamp, transactionID)
 	private String customerID;
 	private long timestamp;
-        private String transactionID;
+	private String transactionID;
 
 	public CompositeKey(String customerID, long timestamp, String transactionID) {
-        	set(customerID, timestamp, transactionID);
+		set(customerID, timestamp, transactionID);
 	}
 	
 	public CompositeKey() {
@@ -51,7 +51,7 @@ public class CompositeKey implements WritableComparable<CompositeKey> {
 	}
 
         public String getTransactionID() {
-	    return this.transactionID;
+		return this.transactionID;
         }
 
 	@Override
