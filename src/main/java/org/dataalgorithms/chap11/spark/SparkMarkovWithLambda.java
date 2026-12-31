@@ -19,6 +19,8 @@ import org.apache.commons.lang.StringUtils;
 //
 import org.dataalgorithms.util.DateUtil;
 
+import org.dataalgorithms.chap11.MarketingMarkovUtil;
+
 /**
  * Input record format: 
  *   <customerID><,><transactionD><,><purchaseDate><,><amount>
@@ -78,29 +80,6 @@ public class SparkMarkovWithLambda implements Serializable {
       return list;
    }
 
-    static String getElapsedTime(long daysDiff) {
-        if (daysDiff < 30) {
-            return "S"; // small
-        } else if (daysDiff < 60) {
-            return "M"; // medium
-        } else {
-            return "L"; // large
-        }
-    }  
-    
-    static String getAmountRange(int priorAmount, int amount) {
-        // Erratum: The book shows these code conditions but inconsistently describes them as if priorAmount and amount were reversed
-        // E.g. "L" is described as indicating the current amount is less than the prior amount ("Amount spent compared to previous transaction" "L: Significantly less than"); see https://archive.org/details/dataalgorithms0000pars/page/268/mode/2up p268 Table 11-4 and compare to this code at p270, Example 11-3; Keeping the code as is but noting the inconsistency. 
-        // As long as the meanings of the states are understood by the model users, both versions are acceptable.
-        if (priorAmount < 0.9 * amount) {
-            return "L"; // prior amount was significantly less than this amount
-        } else if (priorAmount < 1.1 * amount) {
-            return "E"; // more or less same
-        } else {
-            return "G"; // prior amount was significantly greater than this amount
-        }
-    }
-
    /**
     * @param list : List<Tuple3<Date,transactionId,Amount>>
     * list = [T2(Date1,transactionId,Amount1), T2(Date2,transactionId,Amount2), ..., T2(DateN,transactionId,AmountN)
@@ -124,8 +103,8 @@ public class SparkMarkovWithLambda implements Serializable {
          int priorAmount = prior._3();
          int amount = current._3();
          //
-         String elapsedTime = getElapsedTime(daysDiff);
-         String amountRange = getAmountRange(priorAmount, amount);
+         String elapsedTime = MarketingMarkovUtil.getElapsedTimeCode(daysDiff);
+         String amountRange = MarketingMarkovUtil.getAmountRangeCode(priorAmount, amount);
          //
          String element = elapsedTime + amountRange;
          sequence.add(element);

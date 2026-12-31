@@ -34,9 +34,9 @@ public class CompositeKeyComparatorTest {
         assertEquals(0, ckc.compare(ck3, ck3));
         assertEquals(0, ckc.compare(ck4, ck4));
 
-	// same customer, same date, sort by transaction id
-	assertTrue(ckc.compare(ck1, ck1b) < 0);
-	assertTrue(ckc.compare(ck1b, ck1) > 0);
+        // same customer, same date, sort by transaction id
+        assertTrue(ckc.compare(ck1, ck1b) < 0);
+        assertTrue(ckc.compare(ck1b, ck1) > 0);
 
         // different customers, sort by customer
         assertTrue(ckc.compare(ck3, ck1) < 0);
