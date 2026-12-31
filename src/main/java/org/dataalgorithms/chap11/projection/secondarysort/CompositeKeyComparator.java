@@ -25,7 +25,7 @@ public class CompositeKeyComparator extends WritableComparator {
 
 		int comparison = key1.getCustomerID().compareTo(key2.getCustomerID());
 	        if (comparison != 0) { return comparison; }
-		comparison = Long.valueOf(key1.getTimestamp()).compareTo(key2.getTimestamp());
+		comparison = Long.valueOf(key1.getTimestamp()).compareTo(key2.getTimestamp()); // ties are very possible with timestamps as it only has date resolution
 		if (comparison != 0) { return comparison; }
 		return key1.getTransactionID().compareTo(key2.getTransactionID());
 	}

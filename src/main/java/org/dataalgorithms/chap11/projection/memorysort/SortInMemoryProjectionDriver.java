@@ -10,7 +10,6 @@ import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
 import org.apache.hadoop.mapreduce.lib.input.TextInputFormat;
 import org.apache.hadoop.mapreduce.lib.output.TextOutputFormat;
 import org.apache.hadoop.util.GenericOptionsParser;
-import edu.umd.cloud9.io.pair.PairOfLongInt;
 import org.apache.log4j.Logger;
 
 import org.dataalgorithms.util.HadoopUtil;
@@ -47,8 +46,7 @@ public class SortInMemoryProjectionDriver {
        
        // define mapper's output key-value
        job.setMapOutputKeyClass(Text.class);
-       // PairOfLongInt = pair(long, int) = pair(date, amount)
-       job.setMapOutputValueClass(PairOfLongInt.class);
+       job.setMapOutputValueClass(Text.class);
               
        // define reducer's output key-value
        job.setOutputKeyClass(Text.class);
