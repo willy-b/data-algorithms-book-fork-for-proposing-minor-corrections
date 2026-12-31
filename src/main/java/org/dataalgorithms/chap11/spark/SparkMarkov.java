@@ -10,6 +10,7 @@ import java.util.Iterator;
 import java.io.Serializable;
 //
 import scala.Tuple2;
+import scala.Tuple3;
 //
 import org.apache.spark.api.java.JavaRDD;
 import org.apache.spark.api.java.JavaPairRDD;
@@ -74,9 +75,9 @@ import org.dataalgorithms.util.DateUtil;
  */
 public class SparkMarkov implements Serializable {
 
-   static List<Tuple2<Long,Integer>> toList(Iterable<Tuple2<Long,Integer>> iterable) {
-      List<Tuple2<Long,Integer>> list = new ArrayList<Tuple2<Long,Integer>>();
-      for (Tuple2<Long,Integer> element: iterable) {
+   static List<Tuple3<Long,String,Integer>> toList(Iterable<Tuple3<Long,String,Integer>> iterable) {
+      List<Tuple3<Long,String,Integer>> list = new ArrayList<>();
+      for (Tuple3<Long,String,Integer> element: iterable) {
          list.add(element);
       }
       return list;
@@ -110,23 +111,23 @@ public class SparkMarkov implements Serializable {
     * list = [T2(Date1,Amount1), T2(Date2,Amount2), ..., T2(DateN,AmountN)
     * where Date1 <= Date2 <= ... <= DateN
     */
-   static List<String> toStateSequence(List<Tuple2<Long,Integer>> list) {
+    static List<String> toStateSequence(List<Tuple3<Long,String,Integer>> list) {
       if (list.size() < 2) {
         // not enough data
         return null;
       }
       List<String> sequence = new ArrayList<String>();
-      Tuple2<Long,Integer> prior = list.get(0);
+      Tuple3<Long,String,Integer> prior = list.get(0);
       for (int i = 1; i < list.size(); i++) {
-         Tuple2<Long,Integer> current = list.get(i);
+	 Tuple3<Long,String,Integer> current = list.get(i);
          //
-         long priorDate = prior._1;
-         long date = current._1;
+         long priorDate = prior._1();
+         long date = current._1();
          // one day = 24*60*60*1000 = 86400000 milliseconds
          long daysDiff = (date - priorDate) / 86400000;
 
-         int priorAmount = prior._2;
-         int amount = current._2;
+         int priorAmount = prior._3();
+         int amount = current._3();
          //
          String elapsedTime = getElapsedTime(daysDiff);
          String amountRange = getAmountRange(priorAmount, amount);
@@ -160,17 +161,17 @@ public class SparkMarkov implements Serializable {
 
       // STEP-3: convert RDD<String> into JavaPairRDD<K,V>, where 
       //    K: customerID
-      //    V: Tuple2<purchaseDate, Amount> : Tuple2<Long, Integer>
+      //    V: Tuple2<purchaseDate,transactionId,Amount> : Tuple3<Long,String,Integer>
       //    PairFunction<T, K, V>
       //    T => Tuple2<K, V>
-      JavaPairRDD<String, Tuple2<Long,Integer>> kv = records.mapToPair(
+      JavaPairRDD<String, Tuple3<Long,String,Integer>> kv = records.mapToPair(
          new PairFunction<
                           String,               // T
                           String,               // K
-                          Tuple2<Long,Integer>  // V
+	                  Tuple3<Long,String,Integer>  // V
                           >() {
          @Override
-         public Tuple2<String,Tuple2<Long,Integer>> call(String rec) {
+         public Tuple2<String,Tuple3<Long,String,Integer>> call(String rec) {
              String[] tokens = StringUtils.split(rec, ",");
              if (tokens.length != 4) {
                 // not a proper format
@@ -188,8 +189,10 @@ public class SparkMarkov implements Serializable {
                 // ignore for now -- must be handled 
              }
              int amount = Integer.parseInt(tokens[3]);
-             Tuple2<Long,Integer> V = new Tuple2<Long,Integer>(date, amount);
-             return new Tuple2<String,Tuple2<Long,Integer>>(tokens[0], V);
+	     // use transaction id to define a sort order in case of multiple transactions occuring on the same date to ensure consistent processing (currently causes discrepancy between SparkMarkov and SecondarySortProjectionDriver here at step 4 for some sample data)
+	     String transactionId = tokens[1];
+             Tuple3<Long,String,Integer> V = new Tuple3<Long,String,Integer>(date,transactionId,amount);
+             return new Tuple2<String,Tuple3<Long,String,Integer>>(tokens[0], V);
          }
       });
       kv.saveAsTextFile("output/3");
@@ -198,9 +201,8 @@ public class SparkMarkov implements Serializable {
       //         to the output of STEP-2, result will be:
       //         JavaPairRDD<K2,V2>, where 
       //           K2: customerID
-      //           V2: Iterable<Tuple2<purchaseDate, Amount>>
-      // TODO - define a secondary sort order in case of multiple transactions occuring on the same date to ensure consistent processing (currently causes discrepancy between SparkMarkov and SecondarySortProjectionDriver here at step 4 for some sample data)
-      JavaPairRDD<String, Iterable<Tuple2<Long,Integer>>> customerRDD = kv.groupByKey();
+      //           V2: Iterable<Tuple3<purchaseDate,transactionId,Amount>>
+      JavaPairRDD<String, Iterable<Tuple3<Long,String,Integer>>> customerRDD = kv.groupByKey();
       customerRDD.saveAsTextFile("output/4");
 
       // STEP-5: Create Markov "state sequence": State1, State2, ..., StateN
@@ -214,14 +216,14 @@ public class SparkMarkov implements Serializable {
       // changing the keys; this also retains the original RDD's partitioning.
       JavaPairRDD<String, List<String>> stateSequence =  customerRDD.mapValues(
           new Function<
-                       Iterable<Tuple2<Long,Integer>>,  // input
+	               Iterable<Tuple3<Long,String,Integer>>,  // input
                        List<String>                     // output ("state sequence")
                       >() {
           @Override
-          public List<String> call(Iterable<Tuple2<Long,Integer>> dateAndAmount) {
-             List<Tuple2<Long,Integer>> list = toList(dateAndAmount);
+          public List<String> call(Iterable<Tuple3<Long,String,Integer>> dateAndAmount) {
+	     List<Tuple3<Long,String,Integer>> list = toList(dateAndAmount);
              Collections.sort(list, TupleComparatorAscending.INSTANCE);
-             // now convert sorted list (be date) into a "state sequence"
+             // now convert sorted list (by date, then transaction id) into a "state sequence"
              List<String> stateSequence = toStateSequence(list);
              return stateSequence;
           }
@@ -304,12 +306,15 @@ public class SparkMarkov implements Serializable {
        System.exit(0);
    }
 
-   static class TupleComparatorAscending implements Comparator<Tuple2<Long, Integer>>, Serializable {
+   static class TupleComparatorAscending implements Comparator<Tuple3<Long, String,Integer>>, Serializable {
        final static TupleComparatorAscending INSTANCE = new TupleComparatorAscending();
        @Override
-       public int compare(Tuple2<Long, Integer> t1, Tuple2<Long, Integer> t2) {
-          // return -t1._1.compareTo(t2._1);     // sorts RDD elements descending
-          return t1._1.compareTo(t2._1);         // sorts RDD elements ascending
+       public int compare(Tuple3<Long,String,Integer> t1, Tuple3<Long,String,Integer> t2) {
+	  int c = t1._1().compareTo(t2._1());         // sorts RDD elements ascending
+	  if (c != 0) { return c; }
+	  c = t1._2().compareTo(t2._2());
+	  if (c != 0) { return c; }
+	  return t1._3().compareTo(t2._3());
        }
    }
       
