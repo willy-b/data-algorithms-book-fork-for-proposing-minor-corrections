@@ -50,9 +50,9 @@ public class CompositeKey implements WritableComparable<CompositeKey> {
 		return this.timestamp;
 	}
 
-        public String getTransactionID() {
+	public String getTransactionID() {
 		return this.transactionID;
-        }
+	}
 
 	@Override
 	public void readFields(DataInput in) throws IOException {
