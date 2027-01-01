@@ -36,13 +36,13 @@ import org.dataalgorithms.chap11.MarketingMarkovUtil;
  *
  * STEP-3: convert RDD<String> into JavaPairRDD<K,V>, where 
  *         K: customerID
- *         V: Tuple2<purchaseDate, Amount>
+ *         V: Tuple3<purchaseDate, transactionId, Amount>
  *
  * STEP-4: Group transactions by customerID: apply groupByKey() 
  *         to the output of STEP-2, result will be:
  *         JavaPairRDD<K2,V2>, where 
  *         K2: customerID
- *         V2: Iterable<Tuple2<purchaseDate, Amount>>
+ *         V2: Iterable<Tuple3<purchaseDate, transactionId, Amount>>
  *
  * STEP-5: Create Markov "state sequence": State1, State2, ..., StateN
  *         mapValues() of JavaPairRDD<K2,V2> and generate JavaPairRDD<K4, V4>
@@ -86,9 +86,9 @@ public class SparkMarkov implements Serializable {
    }  
 
    /**
-    * @param list : List<Tuple2<Date,Amount>>
-    * list = [T2(Date1,Amount1), T2(Date2,Amount2), ..., T2(DateN,AmountN)
-    * where Date1 <= Date2 <= ... <= DateN
+    * @param list : List<Tuple3<Date,TransactionId,Amount>>
+    * list = [T3(Date1,TransactionId1,Amount1), T3(Date2,TransactionId2,Amount2), ..., T3(DateN,TransactionId3,AmountN)
+    * where Date1 <= Date2 <= ... <= DateN (with TransactionId[i] <= Transaction[i+1] when Date[i] == Date[i+1])
     */
    static List<String> toStateSequence(List<Tuple3<Long,String,Integer>> list) {
       if (list.size() < 2) {
@@ -140,7 +140,7 @@ public class SparkMarkov implements Serializable {
 
       // STEP-3: convert RDD<String> into JavaPairRDD<K,V>, where 
       //    K: customerID
-      //    V: Tuple2<purchaseDate,transactionId,Amount> : Tuple3<Long,String,Integer>
+      //    V: Tuple3<purchaseDate,transactionId,Amount> : Tuple3<Long,String,Integer>
       //    PairFunction<T, K, V>
       //    T => Tuple2<K, V>
       JavaPairRDD<String, Tuple3<Long,String,Integer>> kv = records.mapToPair(
@@ -168,8 +168,8 @@ public class SparkMarkov implements Serializable {
                 // ignore for now -- must be handled 
              }
              int amount = Integer.parseInt(tokens[3]);
-	     // use transaction id to define a sort order in case of multiple transactions occurring on the same date to ensure consistent processing (currently causes discrepancy between SparkMarkov and SecondarySortProjectionDriver here at step 4 for some sample data)
-	     String transactionId = tokens[1];
+             // use transaction id to define a sort order in case of multiple transactions occurring on the same date to ensure consistent processing (currently causes discrepancy between SparkMarkov and SecondarySortProjectionDriver here at step 4 for some sample data)
+             String transactionId = tokens[1];
              Tuple3<Long,String,Integer> V = new Tuple3<Long,String,Integer>(date,transactionId,amount);
              return new Tuple2<String,Tuple3<Long,String,Integer>>(tokens[0], V);
          }
@@ -195,12 +195,12 @@ public class SparkMarkov implements Serializable {
       // changing the keys; this also retains the original RDD's partitioning.
       JavaPairRDD<String, List<String>> stateSequence =  customerRDD.mapValues(
           new Function<
-	               Iterable<Tuple3<Long,String,Integer>>,  // input
+                       Iterable<Tuple3<Long,String,Integer>>,  // input
                        List<String>                     // output ("state sequence")
                       >() {
           @Override
           public List<String> call(Iterable<Tuple3<Long,String,Integer>> dateAndAmount) {
-	     List<Tuple3<Long,String,Integer>> list = toList(dateAndAmount);
+             List<Tuple3<Long,String,Integer>> list = toList(dateAndAmount);
              Collections.sort(list, TupleComparatorAscending.INSTANCE);
              // now convert sorted list (by date, then transaction id) into a "state sequence"
              List<String> stateSequence = toStateSequence(list);

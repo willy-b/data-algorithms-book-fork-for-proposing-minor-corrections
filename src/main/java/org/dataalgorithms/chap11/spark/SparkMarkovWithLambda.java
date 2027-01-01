@@ -73,18 +73,18 @@ import org.dataalgorithms.chap11.MarketingMarkovUtil;
 public class SparkMarkovWithLambda implements Serializable {
 
    static List<Tuple3<Long,String,Integer>> toList(Iterable<Tuple3<Long,String,Integer>> iterable) {
-      List<Tuple3<Long,String,Integer>> list = new ArrayList<Tuple3<Long,String,Integer>>();
+      List<Tuple3<Long,String,Integer>> list = new ArrayList<>();
       for (Tuple3<Long,String,Integer> element: iterable) {
          list.add(element);
       }
       return list;
    }
 
-   /**
-    * @param list : List<Tuple3<Date,transactionId,Amount>>
-    * list = [T2(Date1,transactionId,Amount1), T2(Date2,transactionId,Amount2), ..., T2(DateN,transactionId,AmountN)
-    * where Date1 <= Date2 <= ... <= DateN
-    */
+   /*
+    * @param list : List<Tuple3<Date,TransactionId,Amount>>
+    * list = [T3(Date1,TransactionId1,Amount1), T3(Date2,TransactionId2,Amount2), ..., T3(DateN,TransactionId3,AmountN)
+    * where Date1 <= Date2 <= ... <= DateN (with TransactionId[i] <= Transaction[i+1] when Date[i] == Date[i+1])
+   */
    static List<String> toStateSequence(List<Tuple3<Long,String,Integer>> list) {
       if (list.size() < 2) {
         // not enough data
@@ -184,7 +184,7 @@ public class SparkMarkovWithLambda implements Serializable {
               customerRDD.mapValues((Iterable<Tuple3<Long,String,Integer>> dateAndAmount) -> {
           List<Tuple3<Long,String,Integer>> list = toList(dateAndAmount);
           Collections.sort(list, TupleComparatorAscending.INSTANCE);
-          // now convert sorted list (be date) into a "state sequence"
+          // now convert sorted list (by date, then transaction id) into a "state sequence"
           List<String> stateSequence1 = toStateSequence(list);
           return stateSequence1;
       }); 
