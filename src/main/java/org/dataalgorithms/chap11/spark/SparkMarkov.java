@@ -90,7 +90,7 @@ public class SparkMarkov implements Serializable {
     * list = [T2(Date1,Amount1), T2(Date2,Amount2), ..., T2(DateN,AmountN)
     * where Date1 <= Date2 <= ... <= DateN
     */
-    static List<String> toStateSequence(List<Tuple3<Long,String,Integer>> list) {
+   static List<String> toStateSequence(List<Tuple3<Long,String,Integer>> list) {
       if (list.size() < 2) {
         // not enough data
         return null;
@@ -98,7 +98,7 @@ public class SparkMarkov implements Serializable {
       List<String> sequence = new ArrayList<String>();
       Tuple3<Long,String,Integer> prior = list.get(0);
       for (int i = 1; i < list.size(); i++) {
-	 Tuple3<Long,String,Integer> current = list.get(i);
+         Tuple3<Long,String,Integer> current = list.get(i);
          //
          long priorDate = prior._1();
          long date = current._1();

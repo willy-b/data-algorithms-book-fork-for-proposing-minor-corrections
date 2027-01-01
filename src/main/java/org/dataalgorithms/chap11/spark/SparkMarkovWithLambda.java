@@ -157,7 +157,7 @@ public class SparkMarkovWithLambda implements Serializable {
           }
           int amount = Integer.parseInt(tokens[3]);
           // use transaction id to define a sort order in case of multiple transactions occurring on the same date to ensure consistent processing (currently causes discrepancy between SparkMarkov and SecondarySortProjectionDriver here at step 4 for some sample data)
-	  String transactionId = tokens[1];
+          String transactionId = tokens[1];
           Tuple3<Long,String,Integer> V = new Tuple3<Long,String,Integer>(date, transactionId, amount);
           return new Tuple2<String,Tuple3<Long,String,Integer>>(tokens[0], V);
       });
@@ -253,11 +253,11 @@ public class SparkMarkovWithLambda implements Serializable {
        final static TupleComparatorAscending INSTANCE = new TupleComparatorAscending();
        @Override
        public int compare(Tuple3<Long,String,Integer> t1, Tuple3<Long,String,Integer> t2) {
-	  int c = t1._1().compareTo(t2._1());         // sorts RDD elements ascending
-	  if (c != 0) { return c; }
-	  c = t1._2().compareTo(t2._2());
-	  if (c != 0) { return c; }
-	  return t1._3().compareTo(t2._3());
+           int c = t1._1().compareTo(t2._1());         // sorts RDD elements ascending
+           if (c != 0) { return c; }
+           c = t1._2().compareTo(t2._2());
+           if (c != 0) { return c; }
+           return t1._3().compareTo(t2._3());
        }
    }
 }

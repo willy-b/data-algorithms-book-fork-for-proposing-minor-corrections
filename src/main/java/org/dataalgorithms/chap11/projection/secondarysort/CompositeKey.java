@@ -36,7 +36,7 @@ public class CompositeKey implements WritableComparable<CompositeKey> {
 	public CompositeKey() {
 	}
 
-        public void set(String customerID, long timestamp, String transactionID) {
+	public void set(String customerID, long timestamp, String transactionID) {
 		this.customerID = customerID;
 		this.timestamp = timestamp;
 		this.transactionID = transactionID;
@@ -77,12 +77,11 @@ public class CompositeKey implements WritableComparable<CompositeKey> {
 			return timestamp < other.timestamp ? -1 : 1;
 		}
 		else if (this.transactionID.compareTo(other.transactionID) != 0) {
-		    return this.transactionID.compareTo(other.transactionID);
+			return this.transactionID.compareTo(other.transactionID);
 		}
 		else {
 			return 0;
 		}
-
 	}
 
         @Override
