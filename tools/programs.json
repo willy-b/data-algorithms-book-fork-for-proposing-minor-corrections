@@ -345,6 +345,12 @@
       ],
       "workdir": true
     },
+    "org.dataalgorithms.chap11.statemodel.CustomerTransactionsToMarkovStateDriver": {
+      "args": [
+	  "data/chap11/customer_transactions.txt",
+	  "{out}/output"
+      ]
+    },
     "org.dataalgorithms.chap11.statemodel.MarkovStateTransitionModelDriver": {
       "args": [
         "data/chap11/customer_states.txt",

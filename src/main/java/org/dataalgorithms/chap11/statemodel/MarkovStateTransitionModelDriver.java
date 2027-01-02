@@ -24,34 +24,40 @@ import org.dataalgorithms.util.HadoopUtil;
  *
  */
 public class MarkovStateTransitionModelDriver extends Configured implements Tool {
-	@Override
-	public int run(String[] args) throws Exception {
-        Job job = new Job(getConf());
-        job.setJobName("MarkovStateTransitionModelDriver");
+        private static Logger THE_LOGGER = Logger.getLogger(MarkovStateTransitionModelDriver.class);
+
+        @Override
+        public int run(String[] args) throws Exception {
+            Job job = new Job(getConf());
+            job.setJobName("MarkovStateTransitionModelDriver");
+
+            // add jars to distributed cache
+            HadoopUtil.addJarsToDistributedCache(job, "/lib/");
+            FileInputFormat.addInputPath(job, new Path(args[0]));
+            FileOutputFormat.setOutputPath(job, new Path(args[1]));
+
+            job.setMapperClass(MarkovStateTransitionModelMapper.class);
+            job.setReducerClass(MarkovStateTransitionModelReducer.class);
+            job.setCombinerClass(MarkovStateTransitionModelCombiner.class);
         
-        // add jars to distributed cache
-        HadoopUtil.addJarsToDistributedCache(job, "/lib/");
-
-        FileInputFormat.addInputPath(job, new Path(args[0]));
-        FileOutputFormat.setOutputPath(job, new Path(args[1]));
-
-        job.setMapperClass(MarkovStateTransitionModelMapper.class);
-        job.setReducerClass(MarkovStateTransitionModelReducer.class);
-        job.setCombinerClass(MarkovStateTransitionModelCombiner.class);
+            // PairOfStrings = (fromState, toState)
+            job.setMapOutputKeyClass(PairOfStrings.class); 
+            job.setMapOutputValueClass(IntWritable.class);
+    
+            job.setOutputKeyClass(Text.class);
+            job.setOutputValueClass(IntWritable.class);
+    
+            int status =  job.waitForCompletion(true) ? 0 : 1;
+            return status;
+        }
         
-        // PairOfStrings = (fromState, toState)
-        job.setMapOutputKeyClass(PairOfStrings.class); 
-        job.setMapOutputValueClass(IntWritable.class);
+        public static void main(String[] args) throws Exception {
+            if (args.length < 2) {
+                THE_LOGGER.error("Usage: MarkovStateTransitionModelDriver <input-path> <output-path>");
+                System.exit(1);
+            }
 
-        job.setOutputKeyClass(Text.class);
-        job.setOutputValueClass(IntWritable.class);
-
-        int status =  job.waitForCompletion(true) ? 0 : 1;
-        return status;
-	}
-	
-	public static void main(String[] args) throws Exception {
-        int statusCode = ToolRunner.run(new MarkovStateTransitionModelDriver(), args);
-        System.exit(statusCode);
-	}
+            int statusCode = ToolRunner.run(new MarkovStateTransitionModelDriver(), args);
+            System.exit(statusCode);
+        }
 }

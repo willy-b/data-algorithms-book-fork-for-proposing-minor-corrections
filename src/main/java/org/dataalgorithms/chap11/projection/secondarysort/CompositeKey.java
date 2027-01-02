@@ -24,20 +24,22 @@ import org.apache.hadoop.io.WritableComparator;
  */
 public class CompositeKey implements WritableComparable<CompositeKey> {
     // natural key is (customerID)
-    // composite key is a pair (customerID, timestamp)
+    // composite key is a tuple (customerID, timestamp, transactionID)
 	private String customerID;
 	private long timestamp;
+	private String transactionID;
 
-	public CompositeKey(String customerID, long timestamp) {
-		set(customerID, timestamp);
+	public CompositeKey(String customerID, long timestamp, String transactionID) {
+		set(customerID, timestamp, transactionID);
 	}
 	
 	public CompositeKey() {
 	}
 
-	public void set(String customerID, long timestamp) {
+	public void set(String customerID, long timestamp, String transactionID) {
 		this.customerID = customerID;
 		this.timestamp = timestamp;
+		this.transactionID = transactionID;
 	}
 
 	public String getCustomerID() {
@@ -48,16 +50,22 @@ public class CompositeKey implements WritableComparable<CompositeKey> {
 		return this.timestamp;
 	}
 
+	public String getTransactionID() {
+		return this.transactionID;
+	}
+
 	@Override
 	public void readFields(DataInput in) throws IOException {
 		this.customerID = in.readUTF();
 		this.timestamp = in.readLong();
+		this.transactionID = in.readUTF();
 	}
 
 	@Override
 	public void write(DataOutput out) throws IOException {
 		out.writeUTF(this.customerID);
 		out.writeLong(this.timestamp);
+		out.writeUTF(this.transactionID);
 	}
 
 	@Override
@@ -67,11 +75,13 @@ public class CompositeKey implements WritableComparable<CompositeKey> {
 		} 
 		else if (this.timestamp != other.timestamp) {
 			return timestamp < other.timestamp ? -1 : 1;
-		} 
+		}
+		else if (this.transactionID.compareTo(other.transactionID) != 0) {
+			return this.transactionID.compareTo(other.transactionID);
+		}
 		else {
 			return 0;
 		}
-
 	}
 
         @Override

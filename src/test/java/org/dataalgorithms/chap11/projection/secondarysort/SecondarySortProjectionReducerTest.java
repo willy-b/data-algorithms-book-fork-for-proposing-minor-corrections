@@ -15,8 +15,6 @@ import java.util.Iterator;
 import org.junit.Test;
 import org.mockito.Mockito;
 
-import java.io.IOException;
-
 public class SecondarySortProjectionReducerTest {
     @Test
     public void testReduce() throws IOException {
@@ -25,7 +23,7 @@ public class SecondarySortProjectionReducerTest {
         OutputCollector mockOutputCollector = Mockito.mock();
 
         // todo - replace use here and in code under test of a timezone sensitive representation of a date
-         CompositeKey key = new CompositeKey("EY2I3D12PZ", DateUtil.getDate("2013-07-29").getTime());
+         CompositeKey key = new CompositeKey("EY2I3D12PZ", DateUtil.getDate("2013-07-29").getTime(), "1382705171");
          Iterator<PairOfLongInt> values = List.of(
                                                   // this class does not do the sorting, happens ahead of this 
                                                   // when SecondarySortProjectionDriver sets the setOutputKeyComparatorClass ( https://github.com/mahmoudparsian/data-algorithms-book/blob/37d07576ba56c0f94cf69842ae3cb82108178d73/src/main/java/org/dataalgorithms/chap11/projection/secondarysort/SecondarySortProjectionDriver.java#L76 )
