@@ -2,8 +2,6 @@ package org.dataalgorithms.chap11.statemodel;
 
 import java.io.IOException;
 
-import org.apache.log4j.Logger;
-
 import org.apache.hadoop.conf.Configured;
 import org.apache.hadoop.fs.Path;
 import org.apache.hadoop.io.IntWritable;
@@ -15,7 +13,6 @@ import org.apache.hadoop.util.Tool;
 import org.apache.hadoop.util.ToolRunner;
 import org.apache.log4j.Logger;
 import edu.umd.cloud9.io.pair.PairOfStrings;
-import org.apache.hadoop.io.Text;
 
 import org.dataalgorithms.util.HadoopUtil;
 

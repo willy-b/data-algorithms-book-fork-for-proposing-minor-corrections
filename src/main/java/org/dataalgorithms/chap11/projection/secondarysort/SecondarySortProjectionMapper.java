@@ -1,6 +1,5 @@
 package org.dataalgorithms.chap11.projection.secondarysort;
 
-import java.util.Date;
 import java.io.IOException;
 
 import org.apache.hadoop.io.LongWritable;

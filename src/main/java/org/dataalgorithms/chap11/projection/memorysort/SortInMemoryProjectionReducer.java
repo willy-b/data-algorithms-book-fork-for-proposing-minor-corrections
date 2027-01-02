@@ -9,7 +9,6 @@ import java.util.Comparator;
 import org.apache.hadoop.io.Text;
 import org.apache.hadoop.mapreduce.Reducer;
 import org.apache.hadoop.mapreduce.Reducer.Context;
-import edu.umd.cloud9.io.pair.PairOfLongInt;
 
 import org.dataalgorithms.util.DateUtil;
 

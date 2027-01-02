@@ -15,8 +15,6 @@ import java.util.Iterator;
 import org.junit.Test;
 import org.mockito.Mockito;
 
-import java.io.IOException;
-
 public class SecondarySortProjectionReducerTest {
     @Test
     public void testReduce() throws IOException {
